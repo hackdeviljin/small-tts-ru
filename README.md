@@ -1,5 +1,7 @@
 # small-tts-ru
 
+**[▶ Live demo · Ввести свой текст и послушать голоса](https://hackdeviljin.github.io/small-tts-ru/)**
+
 **Offline Russian speech in 24,732 bytes of Python.** The 25k file includes the voice, pronunciation rules and WAV writer. Zero imports. [Hear the smallest voice](ru/25k/question.wav) · [Hear the 10 MB voice](ru/10m/question.wav) · [Original English project](https://github.com/rockyfellr/small-tts)
 
 Русский форк [rockyfellr/small-tts](https://github.com/rockyfellr/small-tts). Для первого запуска достаточно скачать [tts_ru.py](https://raw.githubusercontent.com/hackdeviljin/small-tts-ru/main/ru/25k/tts_ru.py) и выполнить `python -I -S tts_ru.py`. Введите текст и нажмите Enter. Рядом появится `voice.wav`, если запускать из папки со скриптом.
