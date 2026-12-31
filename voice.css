@@ -4,6 +4,10 @@ main,header{width:min(920px,92%);margin:auto}
 header,header b,.hero,.controls,.info,.row,button{display:flex;align-items:center}
 header,.hero,.info{justify-content:space-between}
 header{padding:24px 0}
+.star{display:inline-flex;align-items:center;gap:8px;color:white;background:#211e44;border-radius:12px;padding:9px 16px;font-size:15px}
+.star span{color:#ffda69;font-size:19px;line-height:1}
+.star:hover{background:#4831ac;text-decoration:none}
+@media(max-width:410px){.star{gap:4px;padding:10px 8px;font-size:13px}header b{font-size:17px!important;gap:6px!important}}
 header b{gap:10px;font-size:20px;letter-spacing:-.7px}
 a{color:#5130c2;text-decoration:none;font-weight:600}
 a:hover{text-decoration:underline}

@@ -1,92 +1,92 @@
+[![small-tts-ru. Six Russian voices from 25 KB to 10 MB. Try them in your browser.](cover.png)](https://hackdeviljin.github.io/small-tts-ru/)
+
 # small-tts-ru
 
-**[▶ Live demo · Ввести свой текст и послушать голоса](https://hackdeviljin.github.io/small-tts-ru/)**
+**[Try all six voices](https://hackdeviljin.github.io/small-tts-ru/)** · [Download the smallest voice](https://github.com/hackdeviljin/small-tts-ru/releases/download/v1.0.0/tts_ru.py) · [Watch the 45-second comparison](https://github.com/hackdeviljin/small-tts-ru/releases/download/v1.0.0/small-tts-ru-X.mp4) · [По-русски](README.ru.md)
 
-**Offline Russian speech in 24,732 bytes of Python.** The 25k file includes the voice, pronunciation rules and WAV writer. Zero imports. [Hear the smallest voice](ru/25k/question.wav) · [Hear the 10 MB voice](ru/10m/question.wav) · [Original English project](https://github.com/rockyfellr/small-tts)
+How much space does a Russian voice need? The smallest version fits two neural networks, pronunciation rules, a dictionary, a waveform synthesizer and a WAV writer into **24,732 bytes of Python**. It runs offline with zero imports.
 
-Русский форк [rockyfellr/small-tts](https://github.com/rockyfellr/small-tts). Для первого запуска достаточно скачать [tts_ru.py](https://raw.githubusercontent.com/hackdeviljin/small-tts-ru/main/ru/25k/tts_ru.py) и выполнить `python -I -S tts_ru.py`. Введите текст и нажмите Enter. Рядом появится `voice.wav`, если запускать из папки со скриптом.
+This Russian fork of [rockyfellr/small-tts](https://github.com/rockyfellr/small-tts) lets you hear what changes as you give the voice more room. The original [English engine](tts.py) and [its README](README.upstream.md) are still here.
 
-## Сравнение голосов
+## Try it in a minute
 
-Все шесть моделей озвучивают произвольный русский текст в браузере. Введите до 240 символов и нажмите «Озвучить» или Ctrl+Enter. Текст обрабатывается локально. При первом запуске браузер загружает зависимости с CDN в зависимости от выбранного голоса. Для 2 МБ используются Pyodide, NumPy и ONNX Runtime Web, для 10 МБ — ONNX Runtime Web и [eSpeak NG](https://github.com/echogarden-project/espeak-ng-emscripten).
+Open the [browser demo](https://hackdeviljin.github.io/small-tts-ru/), paste up to 240 characters of Russian and click **Озвучить** or press **Ctrl+Enter**. Switch voices to compare the same text. **Скачать WAV** saves your result.
 
-Во всех примерах звучит «Почему ты сегодня так рано проснулся?». Для первых четырёх версий указан размер всего скрипта с голосом, для остальных только размер весов на диске. Названия округлены вверх до удобной границы. КБ и МБ считаются в десятичной системе.
+Try this pair of words to hear how stress changes the meaning.
 
-| Версия | Байт | Частота | Что скачать | Пример |
+> На холме стоит за́мок. На двери замо́к.
+>
+> There’s a castle on the hill. There’s a lock on the door.
+
+The demo downloads its runtime and models on demand. Text and audio stay in your browser. The larger voices use ONNX Runtime Web. The 10 MB voice also loads an eSpeak NG dictionary, so the first download can be substantially larger than the listed model size.
+
+## Run offline
+
+Download [tts_ru.py](ru/25k/tts_ru.py) using GitHub’s **Download raw file** button. With Python 3 installed, run this from the same directory.
+
+```sh
+python -I -S tts_ru.py
+```
+
+Type a sentence and press Enter. The script writes `voice.wav` in the working directory and numbers subsequent files to avoid overwriting them.
+
+```python
+import tts_ru
+
+pcm = tts_ru.speak("Почему ты сегодня так рано проснулся?")
+print(tts_ru.save(pcm))
+```
+
+The 25 KB voice returns signed 16-bit little-endian mono PCM at 16 kHz. Write **ё** explicitly and use a combining acute accent after a stressed vowel when needed. The smallest voice reads digits individually and can misplace stress on unfamiliar words.
+
+## Compare the voices
+
+Every sample asks the same question, “Why did you wake up so early today?” The first four sizes include **the entire Python file**. The last two measure **model weights on disk**, excluding the runtime, configuration and player. KB and MB are decimal.
+
+| Voice | Bytes | Sample rate | What’s inside | Listen |
 |---|---:|---:|---|---|
-| 25k | 24 732 | 16 кГц | [Python без импортов](ru/25k/tts_ru.py) | [WAV](ru/25k/question.wav) |
-| 79k | 78 542 | 16 кГц | [Первый русский прототип](ru/79k/tts_ru.py) | [WAV](ru/79k/question.wav) |
-| 100k | 99 629 | 22,05 кГц | [Python без импортов](ru/100k/tts_ru.py) | [WAV](ru/100k/question.wav) |
-| 500k | 499 652 | 16 кГц | [Python с расширенным словарём](ru/500k/tts_ru.py) | [WAV](ru/500k/question.wav) |
-| 2m | 1 957 568 | 22,05 кГц | [Lite, voice.dat с нейронным вокодером](ru/lite) | [WAV](ru/lite/voice.wav) |
-| 10m | 9 808 712 | 22,05 кГц | [Денис, ONNX с квантованием](ru/10m) | [WAV](ru/10m/question.wav) |
+| [25k](ru/25k) | 24,732 | 16 kHz | Single file, zero imports | [WAV](ru/25k/question.wav) |
+| [79k](ru/79k) | 78,542 | 16 kHz | First Russian prototype | [WAV](ru/79k/question.wav) |
+| [100k](ru/100k) | 99,629 | 22.05 kHz | Single file, zero imports | [WAV](ru/100k/question.wav) |
+| [500k](ru/500k) | 499,652 | 16 kHz | Larger stress dictionary | [WAV](ru/500k/question.wav) |
+| [2m](ru/lite) | 1,957,568 | 22.05 kHz | Lite with a neural vocoder | [WAV](ru/lite/voice.wav) |
+| [10m](ru/10m) | 9,808,712 | 22.05 kHz | Denis with 4-bit and 6-bit weights | [WAV](ru/10m/question.wav) |
 
-## Запуск из корня форка
+### Run any voice from the repository root
+
+The first four voices only need Python 3. Install NumPy and ONNX Runtime for 2m. Add Piper for 10m. Tested on Windows with Python 3.13. Inference runs on CPU.
 
 ```sh
 python say.py 25k "Привет, мир!" -o tiny.wav
 python -m pip install numpy onnxruntime
 python say.py 2m "Сегодня хорошая погода." -o lite.wav
 python -m pip install piper-tts==1.9.3
-python say.py 10m "Давай проверим, как звучит мой голос." -o denis.wav
+python say.py 10m "Мы отправимся в путешествие на рассвете." -o denis.wav
 ```
 
-Подставьте любое имя из первого столбца. Для каждого нового файла выбирайте свободное имя. Первым четырём версиям достаточно Python 3. Для 2m нужны NumPy и ONNX Runtime. Для 10m установите все зависимости из примера. Проверено на Windows с Python 3.13. Синтез работает на CPU без сети.
+Use any voice ID in the table and a fresh output filename. Windows users can also run `python ru/lite/app.pyw` or `python ru/10m/app.pyw` for interactive playback.
 
-В Windows можно открыть окно озвучки командой `python ru/lite/app.pyw` или `python ru/10m/app.pyw`.
+## How the voices fit
 
-## Как получились 10 МБ
+The [25k architecture](ru/25k/README.md) has 24,352 trainable parameters. One network predicts timing and pitch, the other predicts acoustic features. The script stores quantized weights using rANS and Base85. An FFT-based synthesizer generates speech in 5 ms frames.
 
-В исходной модели Дениса часть весов переведена в 4 и 6 бит. Округление и масштабы для части слоёв подбирались на RTX 4070 Ti SUPER по активациям на 384 фразах. При загрузке ONNX разворачивает веса, поэтому расход памяти выше размера файла.
+For 10m, we quantized the adapted Denis model from 63,279,241 to 9,808,712 bytes. We tuned rounding and scales for selected layers on an RTX 4070 Ti SUPER using 384 calibration sentences. ONNX expands the weights at load time, so memory use exceeds the file size.
 
-На 32 других фразах при фиксированных длительностях и отключённом шуме средняя абсолютная ошибка логарифмического спектра относительно 64m снизилась с 1,88 до 1,62 дБ по сравнению с обычным округлением. Среднее абсолютное отклонение общей длительности при собственном прогнозе уменьшилось с 1,28% до 1,02%. Это измерение отличий сигнала. Естественность и ударения лучше оценить на слух.
+On 32 separate sentences, tuning reduced mean absolute log spectral error from 1.88 to 1.62 dB compared with ordinary rounding at fixed reference durations with noise disabled. Mean absolute utterance duration error fell from 1.28% to 1.02%. These metrics measure signal differences. Listen to the samples to judge pronunciation and naturalness.
 
-Для повторения эксперимента из `ru/10m` нужны также ONNX, PyTorch с CUDA и [исходные веса](https://github.com/hackdeviljin/small-tts-ru/blob/8c75bb234a632bad86160812143534abb38f1582/ru/64m/denis03.onnx) по пути `ru/64m/denis03.onnx`. Выполните по порядку `python calibrate.py`, `python fit.py`, `python export.py trained`, `python export.py rounded`, `python eval.py trained.onnx rounded.onnx`. Результаты записываются отдельно от denis10.onnx.
-
-## Авторство
-
-Спасибо [rockyfellr](https://github.com/rockyfellr) за идею и код small-tts на основе Vox Lilt. В русских версиях адаптированы FFT, возбуждение, фильтрация и запись WAV. Русские сети и правила произношения разработаны отдельно. Английский код оставлен в корне. Сохранены [исходные уведомления](HTS-COPYING.txt).
-
-Голос [Piper Denis](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium) адаптирован с использованием [записей OHF-Voice](https://github.com/OHF-Voice/voice-datasets). См. [карточку голоса](ru/MODEL_CARD). Фонетика eSpeak NG. Предложения [Tatoeba](https://tatoeba.org/) через [ManyThings](https://www.manythings.org/anki/) с добавленными транскрипциями, [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/), [авторы](ru/credits.txt).
-
----
-
-## Original English README
-
-
-# small-tts
-
-English text to speech in one Python file. About 26 KiB, including the voice.
-It runs offline and imports nothing.
+To repeat the experiment, place the [reference model](https://github.com/hackdeviljin/small-tts-ru/blob/8c75bb234a632bad86160812143534abb38f1582/ru/64m/denis03.onnx) at `ru/64m/denis03.onnx`. Install ONNX and CUDA-enabled PyTorch alongside the inference packages. Run these commands from `ru/10m`.
 
 ```sh
-echo 'The rain has stopped, and the sun is coming out again.' | python3 tts.py
+python calibrate.py
+python fit.py
+python export.py trained
+python export.py rounded
+python eval.py trained.onnx rounded.onnx
 ```
 
-Listen to the [sample](sample.wav). The command writes `voice.wav`.
-If it already exists, you get
-`voice1.wav`, `voice2.wav`, and so on. Run `python3 tts.py` to type a line
-or `python3 tts.py < story.txt` to read a file.
+## Credits
 
-From Python, `tts.speak("Hello.")` returns raw 16 kHz mono PCM, signed
-16-bit little-endian. The whole recording stays in memory, so split long
-texts into paragraphs.
+Thanks to [rockyfellr](https://github.com/rockyfellr/small-tts) for the original small-tts and its Vox Lilt lineage. The Russian engines adapt the FFT, excitation, filtering and WAV routines. The Russian networks were trained separately. See the [original notices](HTS-COPYING.txt).
 
-## How it works
+The larger voice builds on [Piper Denis](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium) and [OHF-Voice recordings](https://github.com/OHF-Voice/voice-datasets). See the [model card](ru/MODEL_CARD). The demo uses [Pyodide](https://pyodide.org/), [ONNX Runtime](https://onnxruntime.ai/) and [eSpeak NG](https://github.com/echogarden-project/espeak-ng-emscripten). Training sentences came from [Tatoeba](https://tatoeba.org/) via [ManyThings](https://www.manythings.org/anki/) under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). We added phonetic transcriptions. [Sentence credits](ru/credits.txt).
 
-A small dictionary and spelling rules turn words into sounds. One network
-decides how long each sound lasts and where the pitch goes. A second
-predicts the spectrum every 5 ms. A pulse train and some filtered noise
-supply the voice.
-
-The two networks have 15,178 weights between them. The long string in
-[tts.py](tts.py) holds all of them.
-
-It sounds synthetic. Names are a gamble. Digits are read one at a time.
-
-Run `python3 -m unittest` for the tests. See [train/](train/) to rebuild the voice.
-
-Based on Vox Lilt, adapted from the HTS Working Group’s
-[CMU ARCTIC SLT 1.05](https://hts-engine.sourceforge.net/) voice
-([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
-See [HTS-COPYING.txt](HTS-COPYING.txt) for credits and terms.
