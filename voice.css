@@ -5,7 +5,7 @@ header,header b,.hero,.controls,.info,.row,button{display:flex;align-items:cente
 header,.hero,.info{justify-content:space-between}
 header{padding:24px 0}
 .star{display:inline-flex;align-items:center;gap:8px;color:white;background:#211e44;border-radius:12px;padding:9px 16px;font-size:15px}
-.star span{color:#ffda69;font-size:19px;line-height:1}
+.star>span:first-child{color:#ffda69;font-size:19px;line-height:1}
 .star:hover{background:#4831ac;text-decoration:none}
 @media(max-width:410px){.star{gap:4px;padding:10px 8px;font-size:13px}header b{font-size:17px!important;gap:6px!important}}
 header b{gap:10px;font-size:20px;letter-spacing:-.7px}
@@ -48,4 +48,19 @@ textarea{font-size:20px;min-height:140px}
 .controls{flex-wrap:wrap}#model{flex:1;min-width:0}select{padding:0 8px;font-size:15px}
 #speak{width:100%}.samples{margin-top:32px}h2{font-size:26px}
 .row{gap:10px}.row b{width:76px;font-size:14px}.row small{width:76px;font-size:13px}.row svg{height:30px}
+}
+
+#language{display:flex;gap:2px;margin:0 16px 0 auto;padding:3px;background:#e1e4f6;border-radius:12px}
+#language button{height:34px;padding:0 11px;background:transparent;color:#484669;font-size:14px;border-radius:9px}
+#language button[aria-pressed=true]{color:#4627be;background:white;box-shadow:0 1px 4px #2519581c}
+#language button:hover{color:#5837dc}
+@media(max-width:500px){
+ .star-label span{display:none}
+ #language{margin-right:8px}
+ #language button{padding:0 8px;font-size:13px}
+}
+@media(max-width:355px){
+ header b svg{display:none}
+ .row{gap:6px}
+ .row b{width:58px}
 }

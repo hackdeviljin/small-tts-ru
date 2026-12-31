@@ -35,7 +35,7 @@ function pcm(x,pause=0){
 let lite,prepare,denis,speaker,ids
 async function synthLite(text){
   if(!lite){
-    postMessage('Загружаю Lite и нейронный вокодер…')
+    postMessage('lite')
     await runtime.loadPackage(['lzma','numpy'])
     for(const f of ['core.py','words.py','voice.dat','engine.py']){
       const res=await file('ru/lite/'+f)
@@ -51,7 +51,7 @@ lite['decoder']`)
     model.destroy()
     prepare=runtime.globals.get('frames')
   }
-  postMessage('Синтезирую речь…')
+  postMessage('generating')
   const result=prepare(text)
   const parts=result.toJs()
   result.destroy()
@@ -65,7 +65,7 @@ lite['decoder']`)
 }
 async function synthDenis(text){
   if(!denis){
-    postMessage('Загружаю Дениса и русский словарь…')
+    postMessage('denis')
     ids=(await (await file('ru/10m/denis10.onnx.json')).json()).phoneme_id_map
     const [factory,data,model]=await Promise.all([
       import(speechPath+'espeak-ng.js'),
@@ -76,7 +76,7 @@ async function synthDenis(text){
     speaker.set_voice('ru','ru',0,0,0)
     denis=await session(new Uint8Array(model))
   }
-  postMessage('Синтезирую речь…')
+  postMessage('generating')
   const chunks=[]
   for(const phrase of text.match(/[^.!?,;:\n]+[.!?,;:]?/g)||[]){
     if(!/[а-яё0-9]/i.test(phrase))continue

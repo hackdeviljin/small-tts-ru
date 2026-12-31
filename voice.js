@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id)
 const voices=[
- ['25k','25 КБ','Python'],['79k','79 КБ','Python'],['100k','100 КБ','Python'],
- ['500k','500 КБ','Python'],['2m','2 МБ','Lite Neural'],['10m','10 МБ','Денис']
+ ['25k','Python'],['79k','Python'],['100k','Python'],
+ ['500k','Python'],['2m','Lite Neural'],['10m','Denis']
 ]
 const rateFor=key=>['100k','2m','10m'].includes(key)?22050:16000
 const art=$('art')
@@ -10,21 +10,23 @@ for(let i=0;i<70;i++){
  art.innerHTML+='<path stroke="hsl('+(257-i*.62)+' 78% '+(54+i*.24)+'%)" stroke-width="4" stroke-linecap="round" d="M'+(3+i*6)+' '+(75-h)+'v'+2*h+'"/>'
 }
 let ctx,source,worker,busy=false,active,url,cache
-const btn=$('speak'),input=$('phrase'),msg=t=>$('status').textContent=t
+const btn=$('speak'),input=$('phrase')
 function unlock(){
  ctx??=new AudioContext()
  return ctx.resume()
 }
 function reset(){
+ const last=active
  if(active){active.classList.remove('active');active.querySelector('button').textContent='▶'}
  active=null
- btn.textContent='▶ Озвучить'
+ if(last)translateRow(last,Number(last.dataset.index))
+ btn.textContent=t('speak')
  busy=false
 }
 let job=0
 function stop(){
  job++
- if(busy){worker?.terminate();worker=null;msg('Синтез остановлен.')}
+ if(busy){worker?.terminate();worker=null;msg('stopped')}
  if(source){source.onended=null;source.stop();source=null}
  reset()
 }
@@ -45,7 +47,7 @@ function wav(pcm,rate){
  return new Blob([h,pcm],{type:'audio/wav'})
 }
 function fail(){
- stop();msg('Не удалось запустить синтез. Проверьте подключение и повторите попытку.')
+ stop();msg('failed')
 }
 function render(bytes,key){
  busy=false
@@ -57,8 +59,8 @@ function render(bytes,key){
  if(url)URL.revokeObjectURL(url)
  url=URL.createObjectURL(wav(bytes,rate))
  Object.assign($('save'),{hidden:false,href:url,download:'small-tts-ru-'+key+'.wav'})
- msg('Запись готова · '+buffer.duration.toFixed(1)+' с')
- btn.textContent='■ Остановить'
+ msg('ready',buffer.duration)
+ btn.textContent=t('stop')
  play(buffer)
 }
 btn.onclick=()=>{
@@ -66,13 +68,13 @@ btn.onclick=()=>{
  stop()
  if(halt)return
  const text=input.value.trim(),key=$('model').value
- if(!/[а-яё0-9]/i.test(text)){msg('Введите русский текст или цифры.');input.focus();return}
+ if(!/[а-яё0-9]/i.test(text)){msg('invalid');input.focus();return}
  unlock().catch(fail)
  if(cache?.text===text&&cache.key===key){render(cache.bytes,key);return}
  busy=true
- btn.textContent='■ Отменить'
- msg('Подготавливаю голос…')
- worker??=new Worker('synth.js?v=6')
+ btn.textContent=t('cancel')
+ msg('preparing')
+ worker??=new Worker('synth.js?v=8')
  worker.onerror=fail
  worker.onmessage=({data})=>{
    if(typeof data==='string')return msg(data)
@@ -87,18 +89,18 @@ function update(){
  stop()
  $('count').textContent=input.value.length+' / 240'
  $('save').hidden=true
- msg(worker?'Текст остаётся на устройстве.':'Текст остаётся на устройстве. При первом запуске загрузятся компоненты голоса.')
+ msg(worker?'private':'intro')
 }
 input.oninput=$('model').onchange=update
 input.onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')btn.click()}
 update()
-voices.forEach(([key,size,name],i)=>{
- const rate=rateFor(key)===16000?'16':'22,05'
- $('model').add(new Option(size+' · '+rate+' кГц',key))
+voices.forEach(([key],i)=>{
+ $('model').add(new Option(key,key))
  const path=key==='2m'?'ru/lite/voice.wav':'ru/'+key+'/question.wav'
  const row=document.createElement('div')
  row.className='row'
- row.innerHTML='<button aria-label="Пример '+name+' '+size+'">▶</button><b>'+size+'</b><small>'+name+' · '+rate+' кГц</small><svg aria-hidden="true" viewBox="0 0 480 40" preserveAspectRatio="none"></svg><time>…</time>'
+ row.dataset.index=i
+ row.innerHTML='<button>▶</button><b></b><small></small><svg aria-hidden="true" viewBox="0 0 480 40" preserveAspectRatio="none"></svg><time>…</time>'
  $('list').append(row)
  const button=row.querySelector('button')
  const recording=fetch(path).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(data=>{
@@ -112,19 +114,22 @@ voices.forEach(([key,size,name],i)=>{
      d+='M'+(x*4+2)+' '+(20-h)+'v'+(2*h)
    }
    row.querySelector('svg').innerHTML='<path d="'+d+'" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'
-   row.querySelector('time').textContent=(samples.length/new DataView(data).getUint32(24,true)).toFixed(1)+' с'
+   row.dataset.duration=samples.length/new DataView(data).getUint32(24,true)
+   translateRow(row,i)
    return data
- }).catch(()=>{row.querySelector('time').textContent='Ошибка'})
+ }).catch(()=>{row.dataset.error='1';translateRow(row,i)})
  button.onclick=async()=>{
    const halt=active===row
    stop()
    if(halt)return
    const token=job
-   active=row;row.classList.add('active');button.textContent='■'
+   active=row;translateRow(row,i);row.classList.add('active');button.textContent='■'
    try{
      await unlock()
      const buffer=await ctx.decodeAudioData((await recording).slice(0))
      if(token===job)play(buffer)
-   }catch{if(token===job){stop();msg('Не удалось воспроизвести пример. Обновите страницу.')}}
+   }catch{if(token===job){stop();msg('sampleError')}}
  }
 })
+
+initLanguage()

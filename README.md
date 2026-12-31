@@ -10,7 +10,9 @@ This Russian fork of [rockyfellr/small-tts](https://github.com/rockyfellr/small-
 
 ## Try it in a minute
 
-Open the [browser demo](https://hackdeviljin.github.io/small-tts-ru/), paste up to 240 characters of Russian and click **Озвучить** or press **Ctrl+Enter**. Switch voices to compare the same text. **Скачать WAV** saves your result.
+Open the [browser demo](https://hackdeviljin.github.io/small-tts-ru/), paste up to 240 characters of Russian and click **Speak** or press **Ctrl+Enter**. Switch voices to compare the same text. **Download WAV** saves your result.
+
+The interface opens in Russian if your browser’s primary language is Russian and in English otherwise. Use **RU / EN** to switch at any time. Your browser remembers the choice. All six voices speak Russian in either interface.
 
 Try this pair of words to hear how stress changes the meaning.
 

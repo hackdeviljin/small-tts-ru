@@ -2,7 +2,7 @@ const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'
 let runtime, current, speak
 onmessage=async({data:{key,text}})=>{
   try {
-    if(key.endsWith('m')&&!self.synthLite)importScripts('neural.js')
+    if(key.endsWith('m')&&!self.synthLite)importScripts('neural.js?v=8')
     if(key==='10m'){
       const audio=await synthDenis(text)
       return postMessage(audio,[audio.buffer])
@@ -16,7 +16,7 @@ onmessage=async({data:{key,text}})=>{
       return postMessage(audio,[audio.buffer])
     }
     if(current!==key){
-      postMessage('Загружаю голос…')
+      postMessage('loading')
       if(key==='500k')await runtime.loadPackage('lzma')
       const response=await fetch('ru/'+key+'/tts_ru.py')
       if(!response.ok) throw Error(response.status)
@@ -28,7 +28,7 @@ onmessage=async({data:{key,text}})=>{
         current=key
       }finally{scope.destroy()}
     }
-    postMessage('Синтезирую речь…')
+    postMessage('generating')
     const result=speak(text)
     const bytes=result.toJs()
     result.destroy()
