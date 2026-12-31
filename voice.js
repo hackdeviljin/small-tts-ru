@@ -1,10 +1,9 @@
 const $=id=>document.getElementById(id)
 const voices=[
- ['25k','25 КБ','Python'],['32k','32 КБ','Python'],['79k','79 КБ','Python'],
- ['100k','100 КБ','Python'],['500k','500 КБ','Python'],
- ['lite/small','500 КБ','Lite'],['lite/voice','2 МБ','Lite Neural'],
- ['10m','10 МБ','Денис'],['54m','54 МБ','Денис'],['64m','64 МБ','Денис']
+ ['25k','25 КБ','Python'],['79k','79 КБ','Python'],['100k','100 КБ','Python'],
+ ['500k','500 КБ','Python'],['2m','2 МБ','Lite Neural'],['10m','10 МБ','Денис']
 ]
+const rateFor=key=>['100k','2m','10m'].includes(key)?22050:16000
 const art=$('art')
 for(let i=0;i<70;i++){
  const h=3+Math.pow(Math.sin(i*Math.PI/70),.75)*(12+55*Math.pow(Math.sin(i*.155),2))*(.8+.2*Math.sin(i*2.7))
@@ -50,7 +49,7 @@ function fail(){
 }
 function render(bytes,key){
  busy=false
- const rate=key==='100k'?22050:16000
+ const rate=rateFor(key)
  const samples=new Int16Array(bytes.buffer,bytes.byteOffset,bytes.length/2)
  const buffer=ctx.createBuffer(1,samples.length,rate)
  const out=buffer.getChannelData(0)
@@ -72,8 +71,8 @@ btn.onclick=()=>{
  if(cache?.text===text&&cache.key===key){render(cache.bytes,key);return}
  busy=true
  btn.textContent='■ Отменить'
- msg(worker?'Подготавливаю голос…':'Загружаю Python для браузера…')
- worker??=new Worker('synth.js')
+ msg('Подготавливаю голос…')
+ worker??=new Worker('synth.js?v=6')
  worker.onerror=fail
  worker.onmessage=({data})=>{
    if(typeof data==='string')return msg(data)
@@ -88,15 +87,15 @@ function update(){
  stop()
  $('count').textContent=input.value.length+' / 240'
  $('save').hidden=true
- msg(worker?'Текст обрабатывается на устройстве.':'Текст остаётся на устройстве. Первый запуск загрузит Python.')
+ msg(worker?'Текст остаётся на устройстве.':'Текст остаётся на устройстве. При первом запуске загрузятся компоненты голоса.')
 }
 input.oninput=$('model').onchange=update
 input.onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')btn.click()}
 update()
 voices.forEach(([key,size,name],i)=>{
- const rate=[0,1,2,4].includes(i)?'16':'22,05'
- if(i<5)$('model').add(new Option(size+' · '+rate+' кГц',key))
- const path='ru/'+key+(key.includes('/')?'':'/question')+'.wav'
+ const rate=rateFor(key)===16000?'16':'22,05'
+ $('model').add(new Option(size+' · '+rate+' кГц',key))
+ const path=key==='2m'?'ru/lite/voice.wav':'ru/'+key+'/question.wav'
  const row=document.createElement('div')
  row.className='row'
  row.innerHTML='<button aria-label="Пример '+name+' '+size+'">▶</button><b>'+size+'</b><small>'+name+' · '+rate+' кГц</small><svg aria-hidden="true" viewBox="0 0 480 40" preserveAspectRatio="none"></svg><time>…</time>'

@@ -2,9 +2,18 @@ const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'
 let runtime, current, speak
 onmessage=async({data:{key,text}})=>{
   try {
+    if(key.endsWith('m')&&!self.synthLite)importScripts('neural.js')
+    if(key==='10m'){
+      const audio=await synthDenis(text)
+      return postMessage(audio,[audio.buffer])
+    }
     if(!runtime){
       importScripts(base+'pyodide.js')
       runtime=await loadPyodide({indexURL:base})
+    }
+    if(key==='2m'){
+      const audio=await synthLite(text)
+      return postMessage(audio,[audio.buffer])
     }
     if(current!==key){
       postMessage('Загружаю голос…')

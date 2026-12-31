@@ -96,22 +96,14 @@ def slider(title,lo,hi):
 speed=slider('Скорость',.65,1.65)
 pitch=slider('Высота',.65,1.5)
 buttons=tk.Frame(frame,bg=bg)
-choice=tk.StringVar(value='voice.dat')
-models=tk.Frame(frame,bg=bg)
-models.grid(row=4,column=0,sticky='ew',pady=(12,0))
-for title,file in [('Нейронный · до 2 МБ','voice.dat'),('Компактный · до 500 КБ','small.dat')]:
-    tk.Radiobutton(models,text=title,value=file,variable=choice,bg=bg,fg=ink,
-                   activebackground=bg,selectcolor='white').pack(side='left',expand=True)
 buttons.grid(row=5,column=0,sticky='ew',pady=(12,0))
 pool=ThreadPoolExecutor(max_workers=1)
 events=queue.Queue()
 current=None
 
-def worker(job,text,s,p,model):
+def worker(job,text,s,p):
     if job.is_set(): return
     try:
-        if (engine.decoder is None)!=(model=='small.dat'):
-            engine.timing,engine.acoustic,engine.decoder=engine.load(model)
         chunks=engine.stream(text,s,p)
         if test:
             def silent(source):
@@ -144,7 +136,7 @@ def start(event=None):
     current=threading.Event()
     halt.config(state='normal')
     status.set('Подготовка…')
-    pool.submit(worker,current,text,speed.get(),pitch.get(),choice.get())
+    pool.submit(worker,current,text,speed.get(),pitch.get())
     return 'break'
 
 def poll():
