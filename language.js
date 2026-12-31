@@ -1,4 +1,23 @@
 const strings = {
+  zh: {
+    title: '俄语语音合成', subtitle: '在浏览器中将俄语文字转为语音',
+    description: '试听六款从 25 KB 到 10 MB 的俄语语音模型，直接在浏览器中朗读俄语文本。',
+    star: '打开 GitHub 仓库，点击 Star 收藏项目', language: '界面语言',
+    label: '俄语文本', placeholder: '输入或粘贴俄语文本…',
+    model: '语音模型', speed: '播放速度',
+    speak: '▶ 朗读', stop: '■ 停止', cancel: '■ 取消', save: '下载 WAV ↓',
+    intro: '文本仅在本机处理。首次使用时会下载语音组件。',
+    private: '文本仅在本机处理。', ready: '语音已生成',
+    invalid: '请输入俄语文本或数字。', stopped: '已取消语音合成。',
+    preparing: '正在准备语音模型…', loading: '正在加载语音模型…',
+    lite: '正在加载 Lite 模型和神经声码器…', denis: '正在加载 Denis 模型和俄语词典…',
+    generating: '正在合成语音…', failed: '语音合成失败，请检查网络连接后重试。',
+    compare: '对比 6 种声音', example: '每个模型都用俄语问同一个问题：“你今天为什么这么早就醒了？”',
+    playSample: '播放示例', stopSample: '停止播放示例',
+    sampleError: '无法播放示例，请刷新页面后重试。', error: '错误',
+    footer: '所有模型都在浏览器中朗读俄语文本。标注的大小不含 Python 运行环境和外部依赖库。',
+    original: 'small-tts 原始项目', KB: 'KB', MB: 'MB', kHz: 'kHz', seconds: '秒', Denis: 'Denis'
+  },
   ru: {
     title: 'Нейроголос', subtitle: 'Русская речь из текста прямо в браузере',
     description: 'Сравните шесть русских голосов от 25 КБ до 10 МБ. Озвучьте свой текст прямо в браузере.',
@@ -42,11 +61,12 @@ const strings = {
 const storageKey = 'small-tts-ru.language'
 function browserLanguage() {
   const preferred = navigator.languages?.[0] || navigator.language || 'en'
-  return /^ru(?:-|$)/i.test(preferred) ? 'ru' : 'en'
+  const code = preferred.toLowerCase().split('-')[0]
+  return Object.hasOwn(strings,code) ? code : 'en'
 }
 let override
 try { override = localStorage.getItem(storageKey) } catch {}
-if (!['ru','en'].includes(override)) override = null
+if (!Object.hasOwn(strings,override)) override = null
 let language = override || browserLanguage()
 const t = key => strings[language][key]
 const number = n => Number(n).toLocaleString(language, {maximumFractionDigits: 2})
@@ -71,7 +91,7 @@ function translateRow(row, i) {
 }
 function translate(lang) {
   language = lang
-  document.documentElement.lang = lang
+  document.documentElement.lang = lang==='zh' ? 'zh-Hans' : lang
   document.title = t('title')+' · small-tts-ru'
   document.querySelector('meta[name=description]').content = t('description')
   document.querySelector('.star').title = t('star')

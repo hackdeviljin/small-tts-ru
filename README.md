@@ -12,7 +12,7 @@ This Russian fork of [rockyfellr/small-tts](https://github.com/rockyfellr/small-
 
 Open the [browser demo](https://hackdeviljin.github.io/small-tts-ru/), paste up to 240 characters of Russian and click **Speak** or press **Ctrl+Enter**. Switch voices to compare the same text. **Download WAV** saves your result.
 
-The interface opens in Russian if your browser’s primary language is Russian and in English otherwise. Use **RU / EN** to switch at any time. Your browser remembers the choice. All six voices speak Russian in either interface.
+The interface follows your browser’s primary language for Russian and Chinese (Simplified), with English as the fallback. Use **RU / EN / 中文** to switch at any time. Your browser remembers the choice. All six voices speak Russian in all three interfaces.
 
 Try this pair of words to hear how stress changes the meaning.
 
@@ -91,4 +91,3 @@ python eval.py trained.onnx rounded.onnx
 Thanks to [rockyfellr](https://github.com/rockyfellr/small-tts) for the original small-tts and its Vox Lilt lineage. The Russian engines adapt the FFT, excitation, filtering and WAV routines. The Russian networks were trained separately. See the [original notices](HTS-COPYING.txt).
 
 The larger voice builds on [Piper Denis](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium) and [OHF-Voice recordings](https://github.com/OHF-Voice/voice-datasets). See the [model card](ru/MODEL_CARD). The demo uses [Pyodide](https://pyodide.org/), [ONNX Runtime](https://onnxruntime.ai/) and [eSpeak NG](https://github.com/echogarden-project/espeak-ng-emscripten). Training sentences came from [Tatoeba](https://tatoeba.org/) via [ManyThings](https://www.manythings.org/anki/) under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). We added phonetic transcriptions. [Sentence credits](ru/credits.txt).
-

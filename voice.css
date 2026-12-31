@@ -59,8 +59,12 @@ textarea{font-size:20px;min-height:140px}
  #language{margin-right:8px}
  #language button{padding:0 8px;font-size:13px}
 }
-@media(max-width:355px){
+@media(max-width:395px){
  header b svg{display:none}
+ #language{margin-right:5px}
+ #language button{padding:0 6px}
+}
+@media(max-width:355px){
  .row{gap:6px}
  .row b{width:58px}
 }
