@@ -2,7 +2,9 @@
 
 # small-tts-ru
 
-**[Try all six voices](https://hackdeviljin.github.io/small-tts-ru/)** · [Download the smallest voice](https://github.com/hackdeviljin/small-tts-ru/releases/download/v1.0.0/tts_ru.py) · [Watch the 45-second comparison](https://github.com/hackdeviljin/small-tts-ru/releases/download/v1.0.0/small-tts-ru-X.mp4) · [По-русски](README.ru.md)
+**English** · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
+
+**[Try all six voices](https://hackdeviljin.github.io/small-tts-ru/)** · [Download the smallest voice](https://github.com/hackdeviljin/small-tts-ru/releases/download/v1.0.0/tts_ru.py) · [Watch the 45-second comparison](https://github.com/hackdeviljin/small-tts-ru/releases/download/v1.0.0/small-tts-ru-X.mp4)
 
 How much space does a Russian voice need? The smallest version fits two neural networks, pronunciation rules, a dictionary, a waveform synthesizer and a WAV writer into **24,732 bytes of Python**. It runs offline with zero imports.
 

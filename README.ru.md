@@ -1,6 +1,6 @@
 # small-tts-ru
 
-[English](README.md)
+[English](README.md) · **Русский** · [简体中文](README.zh-CN.md)
 
 **[▶ Live demo · Ввести свой текст и послушать голоса](https://hackdeviljin.github.io/small-tts-ru/)**
 
